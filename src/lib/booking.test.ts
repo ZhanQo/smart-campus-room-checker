@@ -30,9 +30,17 @@ describe('canBook: AC2 maximum duration', () => {
     expect(canBook(day(15), day(17), now, false, []).valid).toBe(true);
   });
 
-  it('rejects a booking of 121 minutes', () => {
-    expect(canBook(day(15), day(17, 1), now, false, []).valid).toBe(false);
-  });
+  it('rejects a booking of 121 minutes with a clear message', () => {
+  const result = canBook(day(15), day(17, 1), now, false, []);
+
+  expect(result.valid).toBe(false);
+
+  if (!result.valid) {
+    expect(result.reason).toBe('INVALID_DURATION');
+    expect(result.message).toBe(
+      'Bookings must be between 1 and 120 minutes (2 hours). Please choose a valid duration.'
+    );
+  }
 });
 
 describe('canBook: AC3 blocked room', () => {

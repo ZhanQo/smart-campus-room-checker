@@ -65,7 +65,7 @@ export function canBook(
     return {
       valid: false,
       reason: 'INVALID_DURATION',
-      message: 'Booking duration must be greater than 0 and at most 120 minutes.',
+      message: 'Bookings must be between 1 and 120 minutes (2 hours). Please choose a valid duration.',
     };
   }
 
